@@ -1,413 +1,1174 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منصة طالب الطب - السنة الأولى</title>
-  <style>
-    :root {
-      --bg: #f4f7fb;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --primary: #0f4c81;
-      --primary-hover: #0b3961;
-      --accent: #0ea5e9;
-      --border: #e2e8f0;
-      --success: #16a34a;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .student-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .avatar-wrap {
-      position: relative;
-      width: 52px;
-      height: 52px;
-      flex-shrink: 0;
-    }
-    .avatar-img, .avatar-fallback {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #e0f2fe;
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 18px;
-    }
-    .avatar-actions {
-      display: flex;
-      gap: 6px;
-      margin-top: 4px;
-    }
-    .btn {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-      font-weight: 600;
-    }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-danger { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
-    .container {
-      max-width: 980px;
-      margin: 20px auto;
-      padding: 0 16px 40px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-    }
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-    .modal-backdrop.show { display: flex; }
-    .modal {
-      width: 100%;
-      max-width: 420px;
-      background: var(--card);
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 20px 45px rgba(0,0,0,0.18);
-    }
-    input, textarea, select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-family: inherit;
-      margin-top: 6px;
-      margin-bottom: 12px;
-    }
-    .task-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 0;
-      border-bottom: 1px solid #f1f5f9;
-    }
-    .task-item input[type="checkbox"] { width: auto; margin: 0; }
-    .done { text-decoration: line-through; color: var(--muted); }
-    .muted { color: var(--muted); font-size: 13px; }
-    .progress-bar {
-      height: 10px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 8px;
-    }
-    .progress-fill {
-      height: 100%;
-      background: var(--success);
-      width: 0%;
-      transition: width 0.25s ease;
-    }
-    .timer-display { font-size: 32px; font-weight: 700; text-align: center; margin: 10px 0; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة طالب الطب | السنة الأولى</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        medDark: '#0f2942',
+                        medBlue: '#1e4e79',
+                        medLight: '#f0f6fb',
+                        medAccent: '#10b981',
+                        medAccentLight: '#d1fae5',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f4f7fa;
+        }
+        /* Smooth scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
 </head>
-<body>
-  <header class="topbar">
-    <div class="student-header">
-      <div class="avatar-wrap">
-        <img id="headerAvatarImg" class="avatar-img" alt="صورة الطالب" style="display:none;" />
-        <div id="headerAvatarFallback" class="avatar-fallback">ط</div>
-      </div>
-      <div>
-        <div id="studentNameDisplay" style="font-weight:700; font-size:16px;">طالب الطب</div>
-        <div id="studentMetaDisplay" class="muted">السنة الأولى - بكلاريوس الطب</div>
-        <div class="avatar-actions">
-          <button class="btn" type="button" onclick="triggerAvatarUpload()">تغيير الصورة</button>
-          <button class="btn btn-danger" type="button" onclick="removeAvatar()">إزالة</button>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-4 left-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Welcome / Student Setup Modal -->
+    <div id="welcome-modal" class="fixed inset-0 bg-medDark/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 sm:p-8 fade-in border border-slate-100">
+            <div class="w-16 h-16 bg-medLight text-medDark rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4 shadow-sm overflow-hidden">
+                <img id="setup-avatar-preview" src="" alt="صورة الطالب" class="w-full h-full object-cover hidden">
+                <i id="setup-avatar-icon" class="fa-solid fa-user-doctor"></i>
+            </div>
+            <h2 class="text-2xl font-extrabold text-center text-medDark mb-2">أهلاً بك يا دكتور!</h2>
+            <p class="text-slate-500 text-center text-sm mb-6">
+                قم بتخصيص منصتك الدراسية للسنة الأولى طب بشري. سيتم حفظ جميع بياناتك وملاحظاتك تلقائياً باسمك.
+            </p>
+            <form id="setup-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1">اسم الطالب / الطالبة <span class="text-red-500">*</span></label>
+                    <input type="text" id="setup-name" required placeholder="مثال: أحمد محمد" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-medBlue focus:border-transparent transition">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1">الجامعة / الدفعة (اختياري)</label>
+                    <input type="text" id="setup-batch" placeholder="مثال: كلية الطب - الدفعة 15" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-medBlue focus:border-transparent transition">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1">الصورة الشخصية (اختياري)</label>
+                    <input type="file" id="setup-avatar" accept="image/*" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-600 file:ml-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-medLight file:text-medDark file:font-bold hover:file:bg-blue-100">
+                </div>
+                <button type="submit" class="w-full bg-medDark hover:bg-medBlue text-white font-bold py-3.5 rounded-xl shadow-lg shadow-medDark/20 transition transform active:scale-[0.98] flex items-center justify-center gap-2">
+                    <span>ابدأ رحلتك الطبية</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+            </form>
         </div>
-      </div>
     </div>
 
-    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-      <button class="btn" type="button" onclick="copyStudentLink()">نسخ رابط الطالب</button>
-      <button class="btn" type="button" onclick="openProfileModal(true)">تبديل الطالب</button>
-    </div>
-
-    <input id="avatarFileInput" type="file" accept="image/*" style="display:none;" onchange="handleAvatarFile(this.files[0])" />
-  </header>
-
-  <main class="container">
-    <section class="card" style="margin-bottom:16px;">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <strong>نسبة إنجاز السنة الأولى</strong>
-        <span id="progressText" class="muted">0%</span>
-      </div>
-      <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
-    </section>
-
-    <div class="grid">
-      <section class="card" style="grid-column: span 2;">
-        <h3 style="margin-top:0;">مهام ومواد السنة الأولى</h3>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <select id="subjectSelect" style="max-width:210px; margin:0;">
-            <option>Anatomy (التشريح)</option>
-            <option>Physiology (وظائف الأعضاء)</option>
-            <option>Biochemistry (الكيمياء الحيوية)</option>
-            <option>Histology (علم الأنسجة)</option>
-            <option>Embryology (علم الأجنة)</option>
-          </select>
-          <input id="taskInput" type="text" placeholder="أضف محاضرة أو موضوع للمذاكرة..." style="flex:1; min-width:200px; margin:0;" />
-          <button class="btn btn-primary" type="button" onclick="addTask()">إضافة</button>
+    <!-- Custom Confirm Modal -->
+    <div id="confirm-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6 fade-in text-center">
+            <div class="w-12 h-12 bg-red-50 text-red-500 rounded-full flex items-center justify-center text-xl mx-auto mb-3">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 id="confirm-title" class="text-lg font-bold text-slate-800 mb-2">تأكيد الإجراء</h3>
+            <p id="confirm-message" class="text-sm text-slate-500 mb-6">هل أنت متأكد من رغبتك في المتابعة؟</p>
+            <div class="flex gap-3">
+                <button id="confirm-cancel-btn" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition">إلغاء</button>
+                <button id="confirm-ok-btn" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold transition">تأكيد</button>
+            </div>
         </div>
-        <div id="tasksList" style="margin-top:12px;"></div>
-      </section>
+    </div>
 
-      <section class="card">
-        <h3 style="margin-top:0;">مؤقت بومودورو</h3>
-        <div id="timerDisplay" class="timer-display">25:00</div>
-        <div style="display:flex; gap:8px; justify-content:center;">
-          <button class="btn btn-primary" type="button" onclick="toggleTimer()" id="timerBtn">ابدأ</button>
-          <button class="btn" type="button" onclick="resetTimer()">إعادة</button>
+    <!-- App Wrapper -->
+    <div id="app-wrapper" class="flex flex-1 flex-col md:flex-row min-h-screen">
+        
+        <!-- Desktop Sidebar -->
+        <aside class="hidden md:flex flex-col w-64 bg-medDark text-white shrink-0 sticky top-0 h-screen shadow-xl">
+            <div class="p-6 border-b border-white/10">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-medAccent/20 text-medAccent flex items-center justify-center text-2xl shrink-0">
+                        <i class="fa-solid fa-stethoscope"></i>
+                    </div>
+                    <div class="overflow-hidden">
+                        <h1 class="font-extrabold text-base truncate" id="sidebar-title">منصة د. طالب</h1>
+                        <p class="text-xs text-slate-300 truncate" id="sidebar-batch">السنة الأولى طب بشري</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+                <button data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm transition bg-white/15 text-white">
+                    <i class="fa-solid fa-chart-pie w-5 text-center"></i>
+                    <span>الرئيسية</span>
+                </button>
+                <button data-tab="subjects" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm transition text-slate-300 hover:bg-white/10 hover:text-white">
+                    <i class="fa-solid fa-book-medical w-5 text-center"></i>
+                    <span>المواد والمحاضرات</span>
+                </button>
+                <button data-tab="pomodoro" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm transition text-slate-300 hover:bg-white/10 hover:text-white">
+                    <i class="fa-solid fa-stopwatch w-5 text-center"></i>
+                    <span>مؤقت المذاكرة</span>
+                </button>
+                <button data-tab="glossary" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm transition text-slate-300 hover:bg-white/10 hover:text-white">
+                    <i class="fa-solid fa-language w-5 text-center"></i>
+                    <span>المصطلحات والملاحظات</span>
+                </button>
+                <button data-tab="settings" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm transition text-slate-300 hover:bg-white/10 hover:text-white">
+                    <i class="fa-solid fa-gear w-5 text-center"></i>
+                    <span>الإعدادات والرابط</span>
+                </button>
+            </nav>
+
+            <div class="p-4 border-t border-white/10 text-xs text-slate-400 text-center">
+                <p>تطبيق مخصص لكل طالب</p>
+                <p class="mt-1 text-medAccent font-semibold">بالتوفيق في دراستك الطبية</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 flex flex-col min-w-0 pb-20 md:pb-0">
+            
+            <!-- Top Mobile / Desktop Header -->
+            <header class="bg-white border-b border-slate-200 sticky top-0 z-30 px-4 sm:px-6 py-3.5 flex items-center justify-between shadow-sm">
+                <div class="flex items-center gap-3 min-w-0">
+                    <button type="button" onclick="triggerAvatarUpload()" title="رفع أو تغيير صورة الطالب" class="relative w-10 h-10 rounded-xl bg-medDark text-white flex items-center justify-center text-lg shrink-0 overflow-hidden border border-slate-200 hover:opacity-90 transition">
+                        <img id="header-avatar-img" src="" alt="صورة الطالب" class="w-full h-full object-cover hidden">
+                        <i id="header-avatar-icon" class="fa-solid fa-stethoscope"></i>
+                    </button>
+                    <input type="file" id="header-avatar-input" accept="image/*" class="hidden">
+                    <div class="min-w-0">
+                        <h2 id="header-platform-name" class="font-extrabold text-medDark text-base sm:text-lg truncate">منصة د. طالب</h2>
+                        <p id="header-subtitle" class="text-xs text-slate-500 hidden sm:block">السنة الأولى بكلاريوس طب بشري</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="switchTab('settings')" class="text-xs sm:text-sm font-bold text-medBlue bg-medLight hover:bg-blue-100 px-3 py-2 rounded-xl transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-user-pen"></i>
+                        <span class="hidden sm:inline">تعديل الاسم</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dynamic Views Container -->
+            <main class="flex-1 p-4 sm:p-6 max-w-6xl w-full mx-auto">
+
+                <!-- 1. DASHBOARD VIEW -->
+                <section id="view-dashboard" class="tab-view space-y-6 fade-in">
+                    <!-- Welcome Banner -->
+                    <div class="bg-gradient-to-l from-medDark to-medBlue rounded-3xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
+                        <div class="absolute -left-10 -bottom-10 w-40 h-40 bg-white/5 rounded-full"></div>
+                        <div class="absolute left-12 top-4 w-20 h-20 bg-medAccent/15 rounded-full"></div>
+                        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <span class="inline-block bg-white/15 text-xs font-bold px-3 py-1 rounded-full mb-2">لوحة التحكم الشخصية</span>
+                                <h2 class="text-2xl sm:text-3xl font-extrabold mb-1">مرحباً، <span id="dash-student-name">دكتور</span> 👋</h2>
+                                <p class="text-blue-100 text-sm" id="dash-student-batch">مستمرون نحو التميز في السنة الأولى طب بشري</p>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4 text-center min-w-[140px]">
+                                <div class="text-3xl font-extrabold text-medAccent" id="dash-overall-percent">0%</div>
+                                <div class="text-xs text-blue-100 mt-1">نسبة الإنجاز الكلية</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-blue-50 text-medBlue flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-list-check"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 font-semibold">إجمالي المحاضرات / المهام</p>
+                                <p class="text-2xl font-extrabold text-medDark" id="stat-total">0</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-medAccentLight text-medAccent flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 font-semibold">المهام المكتملة</p>
+                                <p class="text-2xl font-extrabold text-medAccent" id="stat-completed">0</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-hourglass-half"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 font-semibold">المهام المتبقية</p>
+                                <p class="text-2xl font-extrabold text-amber-600" id="stat-remaining">0</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Subjects Progress Overview -->
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-extrabold text-medDark">المواد الدراسية للسنة الأولى</h3>
+                            <button onclick="switchTab('subjects')" class="text-sm font-bold text-medBlue hover:underline">عرض وإدارة الكل</button>
+                        </div>
+                        <div id="dashboard-subjects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. SUBJECTS & TASKS VIEW -->
+                <section id="view-subjects" class="tab-view hidden space-y-6 fade-in">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-medDark">المواد والمحاضرات</h2>
+                            <p class="text-sm text-slate-500">اختر المادة لعرض محاضراتها أو أضف مهمة مذاكرة جديدة.</p>
+                        </div>
+                    </div>
+
+                    <!-- Subject Filter Pills -->
+                    <div id="subject-filter-pills" class="flex gap-2 overflow-x-auto pb-2">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <!-- Add New Lecture/Task Form -->
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                        <h3 class="font-bold text-medDark mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-plus-circle text-medAccent"></i>
+                            إضافة محاضرة أو مهمة مذاكرة جديدة
+                        </h3>
+                        <form id="add-task-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                            <select id="task-subject" required class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:ring-2 focus:ring-medBlue">
+                                <!-- Options populated by JS -->
+                            </select>
+                            <input type="text" id="task-title" required placeholder="عنوان المحاضرة أو الموضوع..." class="lg:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:ring-2 focus:ring-medBlue">
+                            <select id="task-priority" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:ring-2 focus:ring-medBlue">
+                                <option value="متوسطة">الأولوية: متوسطة</option>
+                                <option value="عالية">الأولوية: عالية 🔥</option>
+                                <option value="منخفضة">الأولوية: منخفضة</option>
+                            </select>
+                            <button type="submit" class="bg-medDark hover:bg-medBlue text-white font-bold py-2.5 px-4 rounded-xl text-sm transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-plus"></i>
+                                إضافة
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Tasks List -->
+                    <div id="tasks-list-container" class="space-y-3">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+                <!-- 3. POMODORO TIMER VIEW -->
+                <section id="view-pomodoro" class="tab-view hidden fade-in">
+                    <div class="max-w-lg mx-auto bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm text-center">
+                        <div class="w-14 h-14 bg-medLight text-medBlue rounded-2xl flex items-center justify-center text-2xl mx-auto mb-3">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <h2 class="text-2xl font-extrabold text-medDark mb-1">مؤقت المذاكرة (Pomodoro)</h2>
+                        <p class="text-sm text-slate-500 mb-6">ركز لمدة 25 دقيقة ثم خذ استراحة قصيرة لمدة 5 دقائق</p>
+
+                        <!-- Mode Switch -->
+                        <div class="inline-flex bg-slate-100 p-1.5 rounded-2xl mb-8">
+                            <button id="mode-focus" onclick="setPomodoroMode('focus')" class="px-5 py-2 rounded-xl text-sm font-bold bg-white text-medDark shadow-sm transition">مذاكرة (25 د)</button>
+                            <button id="mode-break" onclick="setPomodoroMode('break')" class="px-5 py-2 rounded-xl text-sm font-bold text-slate-500 hover:text-medDark transition">استراحة (5 د)</button>
+                        </div>
+
+                        <!-- Timer Display -->
+                        <div class="relative w-56 h-56 mx-auto mb-8 flex items-center justify-center rounded-full border-8 border-medLight shadow-inner">
+                            <div id="timer-ring" class="text-5xl font-extrabold text-medDark tracking-wider tabular-nums">25:00</div>
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="flex items-center justify-center gap-3">
+                            <button id="timer-start-btn" onclick="startTimer()" class="bg-medAccent hover:bg-emerald-600 text-white font-bold px-8 py-3 rounded-2xl shadow-lg shadow-emerald-500/25 transition flex items-center gap-2">
+                                <i class="fa-solid fa-play"></i>
+                                <span>تشغيل</span>
+                            </button>
+                            <button id="timer-pause-btn" onclick="pauseTimer()" class="hidden bg-amber-500 hover:bg-amber-600 text-white font-bold px-8 py-3 rounded-2xl shadow-lg shadow-amber-500/25 transition flex items-center gap-2">
+                                <i class="fa-solid fa-pause"></i>
+                                <span>إيقاف مؤقت</span>
+                            </button>
+                            <button onclick="resetTimer()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-5 py-3 rounded-2xl transition flex items-center gap-2">
+                                <i class="fa-solid fa-rotate-right"></i>
+                                <span>إعادة</span>
+                            </button>
+                        </div>
+                        <p id="timer-status-text" class="mt-6 text-xs font-semibold text-slate-400">جاهز للبدء</p>
+                    </div>
+                </section>
+
+                <!-- 4. GLOSSARY & NOTES VIEW -->
+                <section id="view-glossary" class="tab-view hidden space-y-6 fade-in">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-medDark">دفتر المصطلحات والملاحظات السريعة</h2>
+                        <p class="text-sm text-slate-500">احفظ المصطلحات الطبية بالإنجليزية ومعانيها بالعربية للرجوع إليها في أي وقت.</p>
+                    </div>
+
+                    <!-- Add Term Form -->
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                        <form id="add-term-form" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <input type="text" id="term-en" required dir="ltr" placeholder="Term in English (e.g. Anterior)" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:ring-2 focus:ring-medBlue text-right">
+                            <input type="text" id="term-ar" required placeholder="المعنى بالعربية أو الملاحظة..." class="px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:ring-2 focus:ring-medBlue">
+                            <button type="submit" class="bg-medDark hover:bg-medBlue text-white font-bold py-2.5 px-4 rounded-xl text-sm transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-bookmark"></i>
+                                حفظ المصطلح
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Search Box -->
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input type="text" id="glossary-search" placeholder="ابحث في المصطلحات بالإنجليزية أو العربية..." class="w-full pr-11 pl-4 py-3 rounded-2xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-medBlue shadow-sm">
+                    </div>
+
+                    <!-- Terms Grid -->
+                    <div id="glossary-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+                <!-- 5. SETTINGS & SHARE LINK VIEW -->
+                <section id="view-settings" class="tab-view hidden space-y-6 fade-in">
+                    <div class="max-w-2xl space-y-6">
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-medDark">الإعدادات وتخصيص الحساب</h2>
+
+                        <!-- Profile Edit Card -->
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                            <h3 class="font-bold text-medDark flex items-center gap-2">
+                                <i class="fa-solid fa-id-card text-medBlue"></i>
+                                بيانات الطالب الحالية
+                            </h3>
+                            <form id="settings-form" class="space-y-4">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-16 h-16 rounded-2xl bg-medLight text-medDark flex items-center justify-center text-2xl shrink-0 overflow-hidden border border-slate-200">
+                                        <img id="settings-avatar-preview" src="" alt="صورة الطالب" class="w-full h-full object-cover hidden">
+                                        <i id="settings-avatar-icon" class="fa-solid fa-user-doctor"></i>
+                                    </div>
+                                    <div class="flex-1 space-y-2">
+                                        <label class="block text-sm font-bold text-slate-700">الصورة الشخصية</label>
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <input type="file" id="settings-avatar" accept="image/*" class="text-xs text-slate-600 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-medLight file:text-medDark file:font-bold hover:file:bg-blue-100">
+                                            <button type="button" onclick="removeAvatar()" class="text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg transition">إزالة الصورة</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-1">اسم الطالب</label>
+                                    <input type="text" id="settings-name" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-medBlue">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-1">الجامعة / الدفعة</label>
+                                    <input type="text" id="settings-batch" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-medBlue">
+                                </div>
+                                <button type="submit" class="bg-medDark hover:bg-medBlue text-white font-bold px-6 py-2.5 rounded-xl text-sm transition">
+                                    حفظ التغييرات
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Personal URL Generator -->
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+                            <h3 class="font-bold text-medDark flex items-center gap-2">
+                                <i class="fa-solid fa-link text-medAccent"></i>
+                                الرابط الشخصي باسم الطالب
+                            </h3>
+                            <p class="text-sm text-slate-500">
+                                يمكنك نسخ هذا الرابط ومشاركته ليُفتح التطبيق مباشرة باسم هذا الطالب مع حفظ بياناته بشكل مستقل في المتصفح:
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <input type="text" id="personal-link-input" readonly dir="ltr" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm text-slate-600 focus:outline-none">
+                                <button onclick="copyPersonalLink()" class="bg-medAccent hover:bg-emerald-600 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition flex items-center justify-center gap-2 shrink-0">
+                                    <i class="fa-solid fa-copy"></i>
+                                    نسخ الرابط
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Switch Student / Reset Data -->
+                        <div class="bg-red-50/70 rounded-2xl p-6 border border-red-100 space-y-3">
+                            <h3 class="font-bold text-red-700 flex items-center gap-2">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                                إدارة البيانات وتسجيل طالب جديد
+                            </h3>
+                            <p class="text-sm text-red-600/80">
+                                حذف بيانات هذا الطالب سيقوم بمسح مهامه وملاحظاته من هذا الجهاز فقط.
+                            </p>
+                            <div class="flex flex-wrap gap-3">
+                                <button onclick="switchStudentPrompt()" class="bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold px-4 py-2 rounded-xl text-sm transition">
+                                    تبديل إلى طالب آخر
+                                </button>
+                                <button onclick="resetStudentDataPrompt()" class="bg-red-600 hover:bg-red-700 text-white font-bold px-4 py-2 rounded-xl text-sm transition">
+                                    مسح بيانات الطالب الحالي
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
         </div>
-      </section>
-
-      <section class="card" style="grid-column: 1 / -1;">
-        <h3 style="margin-top:0;">دفتر المصطلحات والملاحظات الطبية</h3>
-        <textarea id="notesArea" rows="5" placeholder="اكتب ملاحظاتك الخاصة هنا..." oninput="saveNotes()"></textarea>
-      </section>
     </div>
-  </main>
 
-  <div id="profileModal" class="modal-backdrop">
-    <div class="modal">
-      <h3 style="margin-top:0;">أهلاً بك يا دكتور!</h3>
-      <p class="muted">سيتم حفظ بياناتك وصورتك بشكل مستقل باسمك.</p>
-      <label>اسم الطالب / الطالبة *</label>
-      <input id="modalNameInput" type="text" placeholder="مثال: أحمد محمد" />
-      <label>الجامعة / الدفعة (اختياري)</label>
-      <input id="modalMetaInput" type="text" placeholder="مثال: كلية الطب - الدفعة 15" />
-      <label>صورة الطالب (اختياري)</label>
-      <input id="modalAvatarInput" type="file" accept="image/*" />
-      <button class="btn btn-primary" style="width:100%; padding:11px;" type="button" onclick="saveProfile()">ابدأ رحلتك الطبية ←</button>
-    </div>
-  </div>
+    <!-- Mobile Bottom Navigation -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-40 flex items-center justify-around py-2 px-1 shadow-lg">
+        <button data-tab="dashboard" class="mobile-nav-btn flex flex-col items-center gap-1 p-2 text-medDark font-bold text-[11px]">
+            <i class="fa-solid fa-chart-pie text-lg"></i>
+            <span>الرئيسية</span>
+        </button>
+        <button data-tab="subjects" class="mobile-nav-btn flex flex-col items-center gap-1 p-2 text-slate-400 font-semibold text-[11px]">
+            <i class="fa-solid fa-book-medical text-lg"></i>
+            <span>المواد</span>
+        </button>
+        <button data-tab="pomodoro" class="mobile-nav-btn flex flex-col items-center gap-1 p-2 text-slate-400 font-semibold text-[11px]">
+            <i class="fa-solid fa-stopwatch text-lg"></i>
+            <span>المؤقت</span>
+        </button>
+        <button data-tab="glossary" class="mobile-nav-btn flex flex-col items-center gap-1 p-2 text-slate-400 font-semibold text-[11px]">
+            <i class="fa-solid fa-language text-lg"></i>
+            <span>المصطلحات</span>
+        </button>
+        <button data-tab="settings" class="mobile-nav-btn flex flex-col items-center gap-1 p-2 text-slate-400 font-semibold text-[11px]">
+            <i class="fa-solid fa-gear text-lg"></i>
+            <span>الإعدادات</span>
+        </button>
+    </nav>
 
-  <script>
-    const urlParams = new URLSearchParams(window.location.search);
-    let currentStudent = (urlParams.get("name") || localStorage.getItem("med_active_student") || "").trim();
+    <script>
+        // Core Subjects for 1st Year Medicine
+        const SUBJECTS = [
+            { id: 'anatomy', name: 'علم التشريح', en: 'Anatomy', icon: 'fa-bone', color: 'text-blue-600', bg: 'bg-blue-50', bar: 'bg-blue-600' },
+            { id: 'physiology', name: 'علم وظائف الأعضاء', en: 'Physiology', icon: 'fa-heart-pulse', color: 'text-rose-600', bg: 'bg-rose-50', bar: 'bg-rose-500' },
+            { id: 'biochemistry', name: 'الكيمياء الحيوية', en: 'Biochemistry', icon: 'fa-dna', color: 'text-purple-600', bg: 'bg-purple-50', bar: 'bg-purple-600' },
+            { id: 'histology', name: 'علم الأنسجة', en: 'Histology', icon: 'fa-microscope', color: 'text-teal-600', bg: 'bg-teal-50', bar: 'bg-teal-600' },
+            { id: 'embryology', name: 'علم الأجنة', en: 'Embryology', icon: 'fa-baby', color: 'text-amber-600', bg: 'bg-amber-50', bar: 'bg-amber-500' },
+            { id: 'terminology', name: 'مصطلحات طبية / مساعدة', en: 'Medical Terminology', icon: 'fa-notes-medical', color: 'text-emerald-600', bg: 'bg-emerald-50', bar: 'bg-emerald-500' }
+        ];
 
-    function keyFor(suffix) {
-      return `med_app_${encodeURIComponent(currentStudent || "default")}_${suffix}`;
-    }
+        // Default sample data for a new student
+        function getDefaultTasks() {
+            return [
+                { id: 't1', subject: 'anatomy', title: 'مقدمة في المصطلحات التشريحية والمستويات (Anatomical Planes)', priority: 'عالية', status: 'مكتملة' },
+                { id: 't2', subject: 'anatomy', title: 'عظام الطرف العلوي (Bones of Upper Limb)', priority: 'عالية', status: 'قيد المذاكرة' },
+                { id: 't3', subject: 'physiology', title: 'مبدأ التوازن الداخلي (Homeostasis)', priority: 'عالية', status: 'مكتملة' },
+                { id: 't4', subject: 'biochemistry', title: 'بنية الأحماض الأمينية والبروتينات (Amino Acids)', priority: 'متوسطة', status: 'لم تبدأ' },
+                { id: 't5', subject: 'histology', title: 'النسيج الطلائي (Epithelial Tissue)', priority: 'متوسطة', status: 'لم تبدأ' },
+                { id: 't6', subject: 'embryology', title: 'الأسبوع الأول من التطور الجنيني (First Week)', priority: 'منخفضة', status: 'لم تبدأ' }
+            ];
+        }
 
-    function compressImageToDataUrl(file, maxSize = 240, quality = 0.8) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            const scale = Math.min(maxSize / img.width, maxSize / img.height, 1);
-            const canvas = document.createElement("canvas");
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL("image/jpeg", quality));
-          };
-          img.onerror = reject;
-          img.src = reader.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
+        function getDefaultGlossary() {
+            return [
+                { id: 'g1', en: 'Anterior (Ventral)', ar: 'أمامي (باتجاه البطن)' },
+                { id: 'g2', en: 'Posterior (Dorsal)', ar: 'خلفي (باتجاه الظهر)' },
+                { id: 'g3', en: 'Homeostasis', ar: 'التوازن الداخلي للجسم' },
+                { id: 'g4', en: 'Hypertrophy', ar: 'تضخم حجم الخلايا' }
+            ];
+        }
 
-    function renderAvatar(dataUrl, name) {
-      const img = document.getElementById("headerAvatarImg");
-      const fallback = document.getElementById("headerAvatarFallback");
-      if (dataUrl) {
-        img.src = dataUrl;
-        img.style.display = "block";
-        fallback.style.display = "none";
-      } else {
-        img.style.display = "none";
-        fallback.style.display = "flex";
-        fallback.textContent = (name || "ط").trim().charAt(0) || "ط";
-      }
-    }
+        // State Variables
+        let currentStudentName = '';
+        let currentStudentBatch = '';
+        let currentStudentAvatar = '';
+        let pendingSetupAvatar = '';
+        let studentData = { tasks: [], glossary: [] };
+        let selectedSubjectFilter = 'all';
 
-    function triggerAvatarUpload() {
-      if (!currentStudent) return openProfileModal(true);
-      document.getElementById("avatarFileInput").click();
-    }
+        // Storage Key Generator (unique per student name)
+        function getStorageKey(name) {
+            return 'med1_student_' + encodeURIComponent(name.trim().toLowerCase());
+        }
 
-    async function handleAvatarFile(file) {
-      if (!file || !currentStudent) return;
-      const compressed = await compressImageToDataUrl(file);
-      localStorage.setItem(keyFor("avatar"), compressed);
-      renderAvatar(compressed, currentStudent);
-    }
+        // Compress uploaded image to keep localStorage lightweight
+        function compressAvatarFile(file, maxSize = 240, quality = 0.82) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const scale = Math.min(maxSize / img.width, maxSize / img.height, 1);
+                        const canvas = document.createElement('canvas');
+                        canvas.width = Math.max(1, Math.round(img.width * scale));
+                        canvas.height = Math.max(1, Math.round(img.height * scale));
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = reject;
+                    img.src = reader.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
 
-    function removeAvatar() {
-      if (!currentStudent) return;
-      localStorage.removeItem(keyFor("avatar"));
-      renderAvatar(null, currentStudent);
-    }
+        function applyAvatarPreview(imgId, iconId, avatarData) {
+            const img = document.getElementById(imgId);
+            const icon = document.getElementById(iconId);
+            if (!img || !icon) return;
+            if (avatarData) {
+                img.src = avatarData;
+                img.classList.remove('hidden');
+                icon.classList.add('hidden');
+            } else {
+                img.src = '';
+                img.classList.add('hidden');
+                icon.classList.remove('hidden');
+            }
+        }
 
-    function openProfileModal(force = false) {
-      document.getElementById("modalNameInput").value = currentStudent || "";
-      document.getElementById("modalMetaInput").value = localStorage.getItem(keyFor("meta")) || "";
-      document.getElementById("profileModal").classList.toggle("show", force || !currentStudent);
-    }
+        function renderAvatars() {
+            applyAvatarPreview('header-avatar-img', 'header-avatar-icon', currentStudentAvatar);
+            applyAvatarPreview('settings-avatar-preview', 'settings-avatar-icon', currentStudentAvatar);
+        }
 
-    async function saveProfile() {
-      const name = document.getElementById("modalNameInput").value.trim();
-      const meta = document.getElementById("modalMetaInput").value.trim() || "السنة الأولى - بكلاريوس الطب";
-      const file = document.getElementById("modalAvatarInput").files[0];
-      if (!name) return alert("يرجى إدخال اسم الطالب.");
+        function triggerAvatarUpload() {
+            if (!currentStudentName) {
+                showWelcomeModal();
+                return;
+            }
+            document.getElementById('header-avatar-input').click();
+        }
 
-      currentStudent = name;
-      localStorage.setItem("med_active_student", currentStudent);
-      localStorage.setItem(keyFor("meta"), meta);
+        function removeAvatar() {
+            currentStudentAvatar = '';
+            document.getElementById('settings-avatar').value = '';
+            document.getElementById('header-avatar-input').value = '';
+            saveStudentData();
+            renderAvatars();
+            showToast('تمت إزالة الصورة الشخصية');
+        }
 
-      if (file) {
-        const compressed = await compressImageToDataUrl(file);
-        localStorage.setItem(keyFor("avatar"), compressed);
-      }
+        // Initialize App
+        function initApp() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const urlName = urlParams.get('name');
+            const lastStudent = localStorage.getItem('med1_last_active_student');
 
-      document.getElementById("profileModal").classList.remove("show");
-      loadStudentData();
-    }
+            if (urlName && urlName.trim() !== '') {
+                loadStudent(urlName.trim(), '');
+            } else if (lastStudent && lastStudent.trim() !== '') {
+                loadStudent(lastStudent.trim(), '');
+            } else {
+                showWelcomeModal();
+            }
 
-    function loadStudentData() {
-      document.getElementById("studentNameDisplay").textContent = currentStudent || "طالب الطب";
-      document.getElementById("studentMetaDisplay").textContent =
-        localStorage.getItem(keyFor("meta")) || "السنة الأولى - بكلاريوس الطب";
-      renderAvatar(localStorage.getItem(keyFor("avatar")), currentStudent);
-      document.getElementById("notesArea").value = localStorage.getItem(keyFor("notes")) || "";
-      renderTasks();
-    }
+            setupEventListeners();
+            populateSubjectSelects();
+        }
 
-    function getTasks() {
-      try { return JSON.parse(localStorage.getItem(keyFor("tasks")) || "[]"); }
-      catch { return []; }
-    }
+        function showWelcomeModal() {
+            const modal = document.getElementById('welcome-modal');
+            applyAvatarPreview('setup-avatar-preview', 'setup-avatar-icon', pendingSetupAvatar);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
 
-    function addTask() {
-      const input = document.getElementById("taskInput");
-      const subject = document.getElementById("subjectSelect").value;
-      const text = input.value.trim();
-      if (!text || !currentStudent) return;
-      const tasks = getTasks();
-      tasks.push({ id: Date.now(), subject, text, done: false });
-      localStorage.setItem(keyFor("tasks"), JSON.stringify(tasks));
-      input.value = "";
-      renderTasks();
-    }
+        function hideWelcomeModal() {
+            const modal = document.getElementById('welcome-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
 
-    function toggleTask(id) {
-      const tasks = getTasks().map(t => t.id === id ? { ...t, done: !t.done } : t);
-      localStorage.setItem(keyFor("tasks"), JSON.stringify(tasks));
-      renderTasks();
-    }
+        function loadStudent(name, batchFallback, avatarOverride) {
+            currentStudentName = name.trim();
+            localStorage.setItem('med1_last_active_student', currentStudentName);
 
-    function renderTasks() {
-      const tasks = getTasks();
-      const list = document.getElementById("tasksList");
-      list.innerHTML = tasks.length
-        ? tasks.map(t => `
-          <div class="task-item">
-            <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTask(${t.id})" />
-            <span class="${t.done ? "done" : ""}"><strong>[${t.subject}]</strong> ${t.text}</span>
-          </div>
-        `).join("")
-        : `<p class="muted">لا توجد مهام مضافة بعد.</p>`;
+            const key = getStorageKey(currentStudentName);
+            const saved = localStorage.getItem(key);
 
-      const pct = tasks.length ? Math.round((tasks.filter(t => t.done).length / tasks.length) * 100) : 0;
-      document.getElementById("progressFill").style.width = pct + "%";
-      document.getElementById("progressText").textContent = pct + "%";
-    }
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    currentStudentBatch = parsed.batch || batchFallback || 'السنة الأولى طب بشري';
+                    currentStudentAvatar = avatarOverride !== undefined ? avatarOverride : (parsed.avatar || '');
+                    studentData.tasks = Array.isArray(parsed.tasks) ? parsed.tasks : getDefaultTasks();
+                    studentData.glossary = Array.isArray(parsed.glossary) ? parsed.glossary : getDefaultGlossary();
+                } catch (e) {
+                    currentStudentBatch = batchFallback || 'السنة الأولى طب بشري';
+                    currentStudentAvatar = avatarOverride || '';
+                    studentData = { tasks: getDefaultTasks(), glossary: getDefaultGlossary() };
+                }
+            } else {
+                currentStudentBatch = batchFallback || 'السنة الأولى طب بشري';
+                currentStudentAvatar = avatarOverride || '';
+                studentData = { tasks: getDefaultTasks(), glossary: getDefaultGlossary() };
+                saveStudentData();
+            }
 
-    function saveNotes() {
-      if (!currentStudent) return;
-      localStorage.setItem(keyFor("notes"), document.getElementById("notesArea").value);
-    }
+            updateUIIdentity();
+            renderAvatars();
+            renderAll();
+            hideWelcomeModal();
+        }
 
-    function copyStudentLink() {
-      const base = `${location.origin}${location.pathname}`;
-      const link = currentStudent ? `${base}?name=${encodeURIComponent(currentStudent)}` : base;
-      navigator.clipboard?.writeText(link);
-      alert("تم نسخ الرابط:\n" + link);
-    }
+        function saveStudentData() {
+            if (!currentStudentName) return;
+            const key = getStorageKey(currentStudentName);
+            localStorage.setItem(key, JSON.stringify({
+                name: currentStudentName,
+                batch: currentStudentBatch,
+                avatar: currentStudentAvatar,
+                tasks: studentData.tasks,
+                glossary: studentData.glossary
+            }));
+        }
 
-    let seconds = 25 * 60, interval = null;
-    function updateTimerView() {
-      const m = String(Math.floor(seconds / 60)).padStart(2, "0");
-      const s = String(seconds % 60).padStart(2, "0");
-      document.getElementById("timerDisplay").textContent = `${m}:${s}`;
-    }
-    function toggleTimer() {
-      const btn = document.getElementById("timerBtn");
-      if (interval) {
-        clearInterval(interval); interval = null; btn.textContent = "ابدأ";
-      } else {
-        btn.textContent = "إيقاف";
-        interval = setInterval(() => {
-          if (seconds > 0) { seconds--; updateTimerView(); }
-          else { clearInterval(interval); interval = null; btn.textContent = "ابدأ"; }
-        }, 1000);
-      }
-    }
-    function resetTimer() {
-      clearInterval(interval); interval = null; seconds = 25 * 60;
-      document.getElementById("timerBtn").textContent = "ابدأ";
-      updateTimerView();
-    }
+        function updateUIIdentity() {
+            const titleText = `منصة د. ${currentStudentName}`;
+            document.title = `${titleText} | السنة الأولى طب`;
+            document.getElementById('sidebar-title').textContent = titleText;
+            document.getElementById('sidebar-batch').textContent = currentStudentBatch;
+            document.getElementById('header-platform-name').textContent = titleText;
+            document.getElementById('header-subtitle').textContent = currentStudentBatch;
+            document.getElementById('dash-student-name').textContent = `د. ${currentStudentName}`;
+            document.getElementById('dash-student-batch').textContent = currentStudentBatch;
 
-    if (!currentStudent) openProfileModal(true);
-    else loadStudentData();
-  </script>
+            document.getElementById('settings-name').value = currentStudentName;
+            document.getElementById('settings-batch').value = currentStudentBatch;
+
+            // Update shareable URL input
+            try {
+                const url = new URL(window.location.href);
+                url.searchParams.set('name', currentStudentName);
+                document.getElementById('personal-link-input').value = url.toString();
+            } catch (e) {
+                document.getElementById('personal-link-input').value = `?name=${encodeURIComponent(currentStudentName)}`;
+            }
+        }
+
+        // Toast Notification
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = type === 'success' ? 'bg-medDark text-white' : 'bg-red-600 text-white';
+            const icon = type === 'success' ? 'fa-circle-check text-medAccent' : 'fa-circle-exclamation text-white';
+            toast.className = `${colors} px-4 py-3 rounded-xl shadow-lg text-sm font-bold flex items-center gap-2 pointer-events-auto fade-in`;
+            toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s';
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        // Custom Confirm Dialog
+        let confirmCallback = null;
+        function showConfirm(title, message, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            confirmCallback = onConfirm;
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirm() {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            confirmCallback = null;
+        }
+
+        // Event Listeners
+        function setupEventListeners() {
+            // Confirm Modal buttons
+            document.getElementById('confirm-cancel-btn').addEventListener('click', closeConfirm);
+            document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+                if (confirmCallback) confirmCallback();
+                closeConfirm();
+            });
+
+            // Setup avatar preview
+            document.getElementById('setup-avatar').addEventListener('change', async (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                try {
+                    pendingSetupAvatar = await compressAvatarFile(file);
+                    applyAvatarPreview('setup-avatar-preview', 'setup-avatar-icon', pendingSetupAvatar);
+                } catch (err) {
+                    showToast('تعذر تحميل الصورة', 'error');
+                }
+            });
+
+            // Header avatar upload
+            document.getElementById('header-avatar-input').addEventListener('change', async (e) => {
+                const file = e.target.files[0];
+                if (!file || !currentStudentName) return;
+                try {
+                    currentStudentAvatar = await compressAvatarFile(file);
+                    saveStudentData();
+                    renderAvatars();
+                    showToast('تم تحديث الصورة الشخصية');
+                } catch (err) {
+                    showToast('تعذر تحميل الصورة', 'error');
+                }
+            });
+
+            // Settings avatar upload
+            document.getElementById('settings-avatar').addEventListener('change', async (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                try {
+                    currentStudentAvatar = await compressAvatarFile(file);
+                    renderAvatars();
+                    showToast('تمت معاينة الصورة، اضغط حفظ التغييرات لتثبيتها');
+                } catch (err) {
+                    showToast('تعذر تحميل الصورة', 'error');
+                }
+            });
+
+            // Welcome Setup Form
+            document.getElementById('setup-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('setup-name').value.trim();
+                const batch = document.getElementById('setup-batch').value.trim();
+                if (!name) return;
+                const avatarToUse = pendingSetupAvatar || undefined;
+                pendingSetupAvatar = '';
+                document.getElementById('setup-avatar').value = '';
+                loadStudent(name, batch, avatarToUse);
+                showToast(`مرحباً بك يا د. ${name}!`);
+            });
+
+            // Settings Form
+            document.getElementById('settings-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const newName = document.getElementById('settings-name').value.trim();
+                const newBatch = document.getElementById('settings-batch').value.trim();
+                if (!newName) return;
+
+                if (newName !== currentStudentName) {
+                    const oldKey = getStorageKey(currentStudentName);
+                    currentStudentName = newName;
+                    currentStudentBatch = newBatch || 'السنة الأولى طب بشري';
+                    localStorage.setItem('med1_last_active_student', currentStudentName);
+                    saveStudentData();
+                    // Keep old data safe or leave untouched
+                } else {
+                    currentStudentBatch = newBatch || 'السنة الأولى طب بشري';
+                    saveStudentData();
+                }
+
+                updateUIIdentity();
+                renderAvatars();
+                showToast('تم حفظ الإعدادات بنجاح');
+            });
+
+            // Navigation Buttons (Desktop & Mobile)
+            document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    switchTab(btn.dataset.tab);
+                });
+            });
+
+            // Add Task Form
+            document.getElementById('add-task-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const subject = document.getElementById('task-subject').value;
+                const title = document.getElementById('task-title').value.trim();
+                const priority = document.getElementById('task-priority').value;
+                if (!title) return;
+
+                studentData.tasks.unshift({
+                    id: 't_' + Date.now(),
+                    subject,
+                    title,
+                    priority,
+                    status: 'لم تبدأ'
+                });
+                saveStudentData();
+                document.getElementById('task-title').value = '';
+                renderAll();
+                showToast('تمت إضافة المحاضرة بنجاح');
+            });
+
+            // Add Term Form
+            document.getElementById('add-term-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const en = document.getElementById('term-en').value.trim();
+                const ar = document.getElementById('term-ar').value.trim();
+                if (!en || !ar) return;
+
+                studentData.glossary.unshift({
+                    id: 'g_' + Date.now(),
+                    en,
+                    ar
+                });
+                saveStudentData();
+                document.getElementById('term-en').value = '';
+                document.getElementById('term-ar').value = '';
+                renderGlossary();
+                showToast('تم حفظ المصطلح في دفترك');
+            });
+
+            // Glossary Search
+            document.getElementById('glossary-search').addEventListener('input', renderGlossary);
+        }
+
+        // Tab Switching
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-view').forEach(view => view.classList.add('hidden'));
+            const activeView = document.getElementById(`view-${tabId}`);
+            if (activeView) activeView.classList.remove('hidden');
+
+            // Desktop nav styling
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.className = 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm transition bg-white/15 text-white';
+                } else {
+                    btn.className = 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm transition text-slate-300 hover:bg-white/10 hover:text-white';
+                }
+            });
+
+            // Mobile nav styling
+            document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.className = 'mobile-nav-btn flex flex-col items-center gap-1 p-2 text-medDark font-bold text-[11px]';
+                } else {
+                    btn.className = 'mobile-nav-btn flex flex-col items-center gap-1 p-2 text-slate-400 font-semibold text-[11px]';
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function populateSubjectSelects() {
+            const select = document.getElementById('task-subject');
+            select.innerHTML = SUBJECTS.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+        }
+
+        function renderAll() {
+            renderDashboard();
+            renderSubjectPills();
+            renderTasks();
+            renderGlossary();
+        }
+
+        // Render Dashboard
+        function renderDashboard() {
+            const total = studentData.tasks.length;
+            const completed = studentData.tasks.filter(t => t.status === 'مكتملة').length;
+            const remaining = total - completed;
+            const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-completed').textContent = completed;
+            document.getElementById('stat-remaining').textContent = remaining;
+            document.getElementById('dash-overall-percent').textContent = `${percent}%`;
+
+            const grid = document.getElementById('dashboard-subjects-grid');
+            grid.innerHTML = SUBJECTS.map(subj => {
+                const subTasks = studentData.tasks.filter(t => t.subject === subj.id);
+                const subDone = subTasks.filter(t => t.status === 'مكتملة').length;
+                const subPercent = subTasks.length > 0 ? Math.round((subDone / subTasks.length) * 100) : 0;
+
+                return `
+                <div onclick="openSubjectFilter('${subj.id}')" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-100 hover:border-medBlue/40 hover:shadow-md transition group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="w-11 h-11 rounded-2xl ${subj.bg} ${subj.color} flex items-center justify-center text-xl group-hover:scale-105 transition">
+                            <i class="fa-solid ${subj.icon}"></i>
+                        </div>
+                        <span class="text-xs font-extrabold px-2.5 py-1 rounded-full ${subPercent === 100 && subTasks.length > 0 ? 'bg-medAccentLight text-medAccent' : 'bg-slate-100 text-slate-600'}">
+                            ${subPercent}%
+                        </span>
+                    </div>
+                    <h4 class="font-extrabold text-medDark text-base">${subj.name}</h4>
+                    <p class="text-xs text-slate-400 mb-4">${subj.en} • ${subDone}/${subTasks.length} محاضرات</p>
+                    <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                        <div class="${subj.bar} h-2 rounded-full transition-all duration-500" style="width: ${subPercent}%"></div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function openSubjectFilter(subjectId) {
+            selectedSubjectFilter = subjectId;
+            document.getElementById('task-subject').value = subjectId;
+            renderSubjectPills();
+            renderTasks();
+            switchTab('subjects');
+        }
+
+        function renderSubjectPills() {
+            const container = document.getElementById('subject-filter-pills');
+            const allBtn = `
+                <button onclick="setSubjectFilter('all')" class="shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${selectedSubjectFilter === 'all' ? 'bg-medDark text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}">
+                    الكل (${studentData.tasks.length})
+                </button>`;
+            const subjBtns = SUBJECTS.map(s => {
+                const count = studentData.tasks.filter(t => t.subject === s.id).length;
+                const active = selectedSubjectFilter === s.id;
+                return `
+                <button onclick="setSubjectFilter('${s.id}')" class="shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 ${active ? 'bg-medDark text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}">
+                    <i class="fa-solid ${s.icon}"></i>
+                    <span>${s.name} (${count})</span>
+                </button>`;
+            }).join('');
+            container.innerHTML = allBtn + subjBtns;
+        }
+
+        function setSubjectFilter(id) {
+            selectedSubjectFilter = id;
+            if (id !== 'all') {
+                document.getElementById('task-subject').value = id;
+            }
+            renderSubjectPills();
+            renderTasks();
+        }
+
+        // Render Tasks List
+        function renderTasks() {
+            const container = document.getElementById('tasks-list-container');
+            const filtered = selectedSubjectFilter === 'all'
+                ? studentData.tasks
+                : studentData.tasks.filter(t => t.subject === selectedSubjectFilter);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl p-10 text-center border border-dashed border-slate-300 text-slate-400">
+                        <i class="fa-solid fa-clipboard-list text-4xl mb-3 opacity-50"></i>
+                        <p class="font-bold text-slate-600">لا توجد محاضرات في هذا القسم بعد</p>
+                        <p class="text-xs mt-1">أضف محاضرة جديدة من النموذج بالأعلى لتبدأ التتبع.</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(task => {
+                const subj = SUBJECTS.find(s => s.id === task.subject) || SUBJECTS[0];
+                const isDone = task.status === 'مكتملة';
+                const priorityClass = task.priority === 'عالية'
+                    ? 'bg-red-50 text-red-600'
+                    : (task.priority === 'منخفضة' ? 'bg-slate-100 text-slate-500' : 'bg-amber-50 text-amber-600');
+
+                return `
+                <div class="bg-white rounded-2xl p-4 border ${isDone ? 'border-emerald-200 bg-emerald-50/30' : 'border-slate-200'} shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition hover:shadow-md">
+                    <div class="flex items-start gap-3 min-w-0">
+                        <button onclick="toggleTaskDone('${task.id}')" class="mt-0.5 w-6 h-6 rounded-lg flex items-center justify-center shrink-0 transition ${isDone ? 'bg-medAccent text-white' : 'border-2 border-slate-300 hover:border-medAccent text-transparent'}">
+                            <i class="fa-solid fa-check text-xs"></i>
+                        </button>
+                        <div class="min-w-0">
+                            <h4 class="font-bold text-sm sm:text-base ${isDone ? 'line-through text-slate-400' : 'text-medDark'}">${escapeHtml(task.title)}</h4>
+                            <div class="flex flex-wrap items-center gap-2 mt-1.5">
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${subj.bg} ${subj.color}">${subj.name}</span>
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${priorityClass}">أولوية ${task.priority}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 self-end sm:self-center shrink-0">
+                        <select onchange="changeTaskStatus('${task.id}', this.value)" class="text-xs font-bold px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-medBlue">
+                            <option value="لم تبدأ" ${task.status === 'لم تبدأ' ? 'selected' : ''}>لم تبدأ</option>
+                            <option value="قيد المذاكرة" ${task.status === 'قيد المذاكرة' ? 'selected' : ''}>قيد المذاكرة</option>
+                            <option value="مكتملة" ${task.status === 'مكتملة' ? 'selected' : ''}>مكتملة</option>
+                        </select>
+                        <button onclick="deleteTask('${task.id}')" class="w-8 h-8 rounded-xl bg-red-50 hover:bg-red-100 text-red-500 flex items-center justify-center transition" title="حذف">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function toggleTaskDone(id) {
+            const task = studentData.tasks.find(t => t.id === id);
+            if (!task) return;
+            task.status = task.status === 'مكتملة' ? 'قيد المذاكرة' : 'مكتملة';
+            saveStudentData();
+            renderAll();
+            if (task.status === 'مكتملة') showToast('أحسنت يا دكتور! تم إنجاز المحاضرة 🎉');
+        }
+
+        function changeTaskStatus(id, status) {
+            const task = studentData.tasks.find(t => t.id === id);
+            if (!task) return;
+            task.status = status;
+            saveStudentData();
+            renderAll();
+        }
+
+        function deleteTask(id) {
+            studentData.tasks = studentData.tasks.filter(t => t.id !== id);
+            saveStudentData();
+            renderAll();
+            showToast('تم حذف المحاضرة');
+        }
+
+        // Glossary Functions
+        function renderGlossary() {
+            const container = document.getElementById('glossary-list');
+            const q = document.getElementById('glossary-search').value.trim().toLowerCase();
+            const filtered = studentData.glossary.filter(item =>
+                item.en.toLowerCase().includes(q) || item.ar.toLowerCase().includes(q)
+            );
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="sm:col-span-2 lg:col-span-3 bg-white rounded-2xl p-8 text-center border border-dashed border-slate-300 text-slate-400">
+                        <p class="font-bold">لا توجد مصطلحات مطابقة</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => `
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between gap-2 hover:shadow-md transition">
+                    <div class="flex items-start justify-between gap-2">
+                        <span class="font-extrabold text-medBlue text-base" dir="ltr">${escapeHtml(item.en)}</span>
+                        <button onclick="deleteTerm('${item.id}')" class="text-slate-300 hover:text-red-500 transition">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <p class="text-sm text-slate-600 font-semibold">${escapeHtml(item.ar)}</p>
+                </div>
+            `).join('');
+        }
+
+        function deleteTerm(id) {
+            studentData.glossary = studentData.glossary.filter(g => g.id !== id);
+            saveStudentData();
+            renderGlossary();
+        }
+
+        // Share Link Copy
+        function copyPersonalLink() {
+            const input = document.getElementById('personal-link-input');
+            input.select();
+            input.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast('تم نسخ الرابط الشخصي للطالب بنجاح');
+            } catch (err) {
+                showToast('تعذر النسخ، يرجى النسخ يدوياً', 'error');
+            }
+        }
+
+        // Switch Student / Reset Data
+        function switchStudentPrompt() {
+            pendingSetupAvatar = '';
+            document.getElementById('setup-name').value = '';
+            document.getElementById('setup-batch').value = '';
+            document.getElementById('setup-avatar').value = '';
+            showWelcomeModal();
+        }
+
+        function resetStudentDataPrompt() {
+            showConfirm(
+                'مسح بيانات الطالب',
+                `هل أنت متأكد من مسح جميع محاضرات وملاحظات (${currentStudentName})؟ لا يمكن التراجع عن هذا الإجراء.`,
+                () => {
+                    localStorage.removeItem(getStorageKey(currentStudentName));
+                    studentData = { tasks: [], glossary: [] };
+                    saveStudentData();
+                    renderAll();
+                    showToast('تم مسح البيانات وإعادة التعيين');
+                }
+            );
+        }
+
+        // Pomodoro Timer Logic
+        let timerInterval = null;
+        let timerMode = 'focus'; // 'focus' | 'break'
+        let timerSeconds = 25 * 60;
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+            const secs = (timerSeconds % 60).toString().padStart(2, '0');
+            document.getElementById('timer-ring').textContent = `${mins}:${secs}`;
+        }
+
+        function setPomodoroMode(mode) {
+            pauseTimer();
+            timerMode = mode;
+            timerSeconds = mode === 'focus' ? 25 * 60 : 5 * 60;
+            updateTimerDisplay();
+
+            const focusBtn = document.getElementById('mode-focus');
+            const breakBtn = document.getElementById('mode-break');
+            if (mode === 'focus') {
+                focusBtn.className = 'px-5 py-2 rounded-xl text-sm font-bold bg-white text-medDark shadow-sm transition';
+                breakBtn.className = 'px-5 py-2 rounded-xl text-sm font-bold text-slate-500 hover:text-medDark transition';
+                document.getElementById('timer-status-text').textContent = 'وضع المذاكرة والتركيز (25 دقيقة)';
+            } else {
+                breakBtn.className = 'px-5 py-2 rounded-xl text-sm font-bold bg-white text-medAccent shadow-sm transition';
+                focusBtn.className = 'px-5 py-2 rounded-xl text-sm font-bold text-slate-500 hover:text-medDark transition';
+                document.getElementById('timer-status-text').textContent = 'وضع الاستراحة القصيرة (5 دقائق)';
+            }
+        }
+
+        function startTimer() {
+            if (timerInterval) return;
+            document.getElementById('timer-start-btn').classList.add('hidden');
+            document.getElementById('timer-pause-btn').classList.remove('hidden');
+            document.getElementById('timer-status-text').textContent = timerMode === 'focus' ? 'جاري المذاكرة... ركز يا دكتور!' : 'استمتع باستراحتك القصيرة';
+
+            timerInterval = setInterval(() => {
+                if (timerSeconds > 0) {
+                    timerSeconds--;
+                    updateTimerDisplay();
+                } else {
+                    pauseTimer();
+                    showToast(timerMode === 'focus' ? 'انتهت جلسة المذاكرة! خذ استراحة.' : 'انتهت الاستراحة! لنعد للمذاكرة.');
+                    setPomodoroMode(timerMode === 'focus' ? 'break' : 'focus');
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            document.getElementById('timer-start-btn').classList.remove('hidden');
+            document.getElementById('timer-pause-btn').classList.add('hidden');
+            document.getElementById('timer-status-text').textContent = 'المؤقت متوقف مؤقتاً';
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            timerSeconds = timerMode === 'focus' ? 25 * 60 : 5 * 60;
+            updateTimerDisplay();
+            document.getElementById('timer-status-text').textContent = 'تمت إعادة ضبط المؤقت';
+        }
+
+        // Helper: Escape HTML to prevent XSS
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Start on load
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
 </body>
 </html>
